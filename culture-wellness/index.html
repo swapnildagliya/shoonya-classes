@@ -4,21 +4,22 @@
   <meta charset="utf-8">
   <title>Redirecting…</title>
   <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="https://schedule.shoonyadance.com/styles/#culture">
+  <link rel="canonical" href="https://schedule.shoonyadance.com/styles/">
   <script>
   (function () {
     // A URL fragment never reaches the server, so a meta-refresh alone would drop it.
     // Read it here and carry it across. This target has its own anchor, so an incoming hash is ignored.
-    var nl = (navigator.language || '').toLowerCase().indexOf('nl') === 0;
-    var to = nl ? "https://schedule.shoonyadance.com/nl/styles/#culture" : "https://schedule.shoonyadance.com/styles/#culture";
+    var requested = new URLSearchParams(location.search).get('lang');
+    var nl = requested ? requested === 'nl' : (navigator.language || '').toLowerCase().indexOf('nl') === 0;
+    var to = nl ? "https://schedule.shoonyadance.com/nl/styles/" : "https://schedule.shoonyadance.com/styles/";
     
     location.replace(to);
   })();
   </script>
   <!-- No-JS fallback. Cannot carry the fragment: a documented limitation, not an oversight. -->
-  <meta http-equiv="refresh" content="0; url=https://schedule.shoonyadance.com/styles/#culture">
+  <meta http-equiv="refresh" content="0; url=https://schedule.shoonyadance.com/styles/">
 </head>
 <body>
-  <p><a href="https://schedule.shoonyadance.com/styles/#culture">Click here if not redirected automatically.</a></p>
+  <p><a href="https://schedule.shoonyadance.com/styles/">Click here if not redirected automatically.</a></p>
 </body>
 </html>
