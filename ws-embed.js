@@ -2015,10 +2015,20 @@ ${cardsHtml}  </div>${dropinBelowHtml}
       if(getComputedStyle(hero).position==='static') hero.style.position='relative';
       var hdr=document.querySelector('header'), hh=hdr?Math.round(hdr.getBoundingClientRect().height):0, off=hh+24;   // the site header overlays the top of the hero
       w.style.cssText='position:absolute;right:'+rightGap+'px;top:'+off+'px;width:360px;z-index:6;'; if(w.parentNode!==hero) hero.appendChild(w);
+      clearHero(hero);   // owner 26 Nov: "on some sizes the hero text is behind the card" (1024-1366 px): keep the title and text left of the card
+      var cl=card.getBoundingClientRect().left;
+      if(heroUnderCard(hero,card,cl)){ var cw=hero.querySelector('.content-wrapper'); if(cw){ cw.style.boxSizing='border-box'; cw.style.paddingRight=Math.ceil(window.innerWidth-cl+24)+'px'; } }
       var need=card.offsetHeight+off+48; if(hero.offsetHeight<need) hero.style.minHeight=need+'px';
     } else {                       // phone / tablet: vertical card directly under the hero
+      clearHero(hero);
       w.style.cssText='margin:24px 0 0 '+geo.L+'px;width:'+geo.W+'px;'; if(w.previousSibling!==hero) hero.parentNode.insertBefore(w,hero.nextSibling);
     }
+  }
+  function clearHero(hero){ var cw=hero.querySelector('.content-wrapper'); if(cw) cw.style.paddingRight=''; }
+  function heroUnderCard(hero,card,cl){   // true when any line of hero text reaches under the card (its line boxes, not the block box)
+    var hit=false; [].forEach.call(hero.querySelectorAll('h1,h2,h3,p,a.sqs-block-button-element'),function(el){ if(hit||card.contains(el)) return;
+      var rg=document.createRange(); rg.selectNodeContents(el); [].forEach.call(rg.getClientRects(),function(t){ if(t.width&&t.right>cl-16) hit=true; }); });
+    return hit;
   }
   function relayout(){ if(!geo||!geoSrc) return; var m=measure(geoSrc); geo.L=m.L; geo.W=m.W; [].forEach.call(document.querySelectorAll('.sdc-sec-label'),function(d){ d.style.marginLeft=m.L+'px'; d.style.width=m.W+'px'; }); place(); }
   (function(){ var t=null; window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(relayout,150); }); window.addEventListener('orientationchange',function(){ setTimeout(relayout,300); }); })();
@@ -2028,6 +2038,8 @@ ${cardsHtml}  </div>${dropinBelowHtml}
     JUMP.forEach(function(j){ if(!found[j[0]]) return; var a=document.createElement('a'); dual(a,j[1],j[2]); a.href='#sdc-sec-'+j[0]; a.addEventListener('click',function(e){var t=document.getElementById('sdc-sec-'+j[0]); if(!t) return; e.preventDefault(); var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches; t.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'}); try{history.replaceState(null,'','#sdc-sec-'+j[0]);}catch(x){} }); jump.appendChild(a); });
     card.appendChild(jump); card.classList.add('sfc-vert'); var w=document.createElement('div');
     w.appendChild(card); cardW=w; place();
+    // Weglot swaps the hero words AFTER this runs (Dutch is longer): re-measure when the hero's text changes (text only, not styles, so no loop)
+    if(window.MutationObserver&&geo&&geo.hero){ var mt=null; new MutationObserver(function(){ clearTimeout(mt); mt=setTimeout(place,250); }).observe(geo.hero,{childList:true,characterData:true,subtree:true}); }
     return true;
   }
 
