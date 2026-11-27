@@ -2005,7 +2005,7 @@ ${cardsHtml}  </div>${dropinBelowHtml}
   // whole on a blurred copy of themselves, so nothing is cut off.
   function framePhotos(){
     [].forEach.call(document.querySelectorAll('[role=region][aria-label$="teacher profile"]'),function(card){
-      var ph=card.querySelector('[class$="-sc-photo"]'), img=ph&&ph.querySelector('img:not(.sdc-ph-blur)'); if(!img) return;
+      var ph=card.querySelector('[class$="-sc-photo"],[class*="-sc-photo "]'), img=ph&&ph.querySelector('img:not(.sdc-ph-blur)'); if(!img) return;
       var col=getComputedStyle(card).flexDirection==='column';
       var S=function(el,k,v){ el.style.setProperty(k,v,'important'); };
       S(ph,'width',col?'100%':'360px'); S(ph,'height','auto'); S(ph,'aspect-ratio','3 / 4'); S(ph,'align-self','flex-start'); S(ph,'flex','none'); S(ph,'position','relative'); S(ph,'overflow','hidden'); S(ph,'padding','0');
