@@ -1996,6 +1996,29 @@ ${cardsHtml}  </div>${dropinBelowHtml}
   function dual(el,en,nl){ el.setAttribute('data-wg-notranslate',''); var a=document.createElement('span'); a.className='ca-en'; a.textContent=en; var b=document.createElement('span'); b.className='ca-nl'; b.textContent=nl; el.appendChild(a); el.appendChild(b); }
   var n=0,labelled=false,moved=false,geo=null,found={},geoSrc=null,cardW=null;
   function measure(el){ var bl=[].slice.call(el.querySelectorAll('.sqs-block')), lo=1e9, hi=0; bl.forEach(function(b){var q=b.getBoundingClientRect(); if(q.width<40) return; lo=Math.min(lo,q.left); hi=Math.max(hi,q.right);}); if(!bl.length||hi<=lo){var q0=(el.querySelector('.content-wrapper')||el).getBoundingClientRect(); lo=q0.left; hi=q0.right;} var L=Math.max(lo,16); return {L:L,W:Math.min(hi-lo,window.innerWidth-2*L)}; }
+  // owner 27 Nov "It says teachers even if there is one teacher": one name in the facts card's Teachers row -> singular everywhere
+  function teacherCell(){ return [].filter.call(document.querySelectorAll('.sdc-facts-card .sfc-c'),function(c){ var k=c.querySelector('.sfc-k .ca-en'); return k && /^teachers?$/i.test(k.textContent.trim()); })[0]; }
+  function soloTeacher(){ var c=teacherCell(), v=c&&c.querySelector('.sfc-v'); if(!v) return false; var t=v.textContent.trim(); return !!t && !/,|·|&|\+|\/| and | en /i.test(t); }
+  function singularTeacherKey(){ var c=teacherCell(); if(!c||!soloTeacher()) return; var en=c.querySelector('.sfc-k .ca-en'), nl=c.querySelector('.sfc-k .ca-nl'); if(en) en.textContent='Teacher'; if(nl) nl.textContent='Docent'; }
+  // owner 27 Nov: "find a consistent size without losing details on face, hands, poses": every teacher photo sits in one 3:4 frame
+  // (desktop 360x480, phone full width). Portrait photos fill it (cut <=15%, focal point kept); square or wide photos are shown
+  // whole on a blurred copy of themselves, so nothing is cut off.
+  function framePhotos(){
+    [].forEach.call(document.querySelectorAll('[role=region][aria-label$="teacher profile"]'),function(card){
+      var ph=card.querySelector('[class$="-sc-photo"]'), img=ph&&ph.querySelector('img:not(.sdc-ph-blur)'); if(!img) return;
+      var col=getComputedStyle(card).flexDirection==='column';
+      var S=function(el,k,v){ el.style.setProperty(k,v,'important'); };
+      S(ph,'width',col?'100%':'360px'); S(ph,'height','auto'); S(ph,'aspect-ratio','3 / 4'); S(ph,'align-self','flex-start'); S(ph,'flex','none'); S(ph,'position','relative'); S(ph,'overflow','hidden'); S(ph,'padding','0');
+      S(img,'position','absolute'); S(img,'inset','0'); S(img,'width','100%'); S(img,'height','100%'); S(img,'padding','0'); S(img,'box-sizing','border-box');
+      var go=function(){ var w=img.naturalWidth,h=img.naturalHeight; if(!w||!h) return; var r=w/h, loss=1-Math.min(r/0.75,0.75/r);
+        if(loss<=0.15){ S(img,'object-fit','cover'); var b=ph.querySelector('.sdc-ph-blur'); if(b) b.remove(); return; }
+        S(img,'object-fit','contain'); S(img,'z-index','1');
+        if(!ph.querySelector('.sdc-ph-blur')){ var bl=document.createElement('img'); bl.className='sdc-ph-blur'; bl.alt=''; bl.setAttribute('aria-hidden','true'); bl.src=img.currentSrc||img.src;
+          bl.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.8);transform:scale(1.15);z-index:0;'; ph.insertBefore(bl,img); } };
+      if(img.complete) go(); else img.addEventListener('load',go,{once:true});
+    });
+  }
+  (function(){ var t=null; window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(function(){ try{framePhotos();}catch(e){} },200); }); })();
   function kind(s){ if(s.querySelector('.td-av,.b-ted,.b-sc,.cs-ted,.f-sc,.cb-sc,[role=region][aria-label$="teacher profile"],[role=region][aria-label="Teaching team"],[role=region][aria-label="Teacher"]')) return 'teachers'; if(s.querySelector('#sdcblk')) return 'classes'; if(s.querySelector('.summary-block-wrapper')) return 'events'; if(s.querySelector('#ws-prac-root,.wsep-prac')) return 'practical'; return null; }
   function labels(){
     var secs=[].slice.call(document.querySelectorAll('.page-section')); if(secs.length<3) return false;
@@ -2004,7 +2027,7 @@ ${cardsHtml}  </div>${dropinBelowHtml}
     var L=Math.max(lo,16), W=Math.min(hi-lo,window.innerWidth-2*L); geo={L:L,W:W,hero:secs[0]}; geoSrc=(about||secs[1]);
     secs.slice(1).forEach(function(s){ var k=(s===about)?'about':kind(s); if(!k||found[k]||!LAB[k]) return; found[k]=1;
       var d=document.createElement('div'); d.className='sdc-sec-label'; d.id='sdc-sec-'+k; d.style.marginLeft=L+'px'; d.style.width=W+'px';
-      var sp=document.createElement('span'); sp.style.background=LAB[k][2]; if(LAB[k][2]==='#9A3FE0'){sp.style.color='#fff'; sp.style.fontWeight='700'; sp.style.fontSize='13px';} dual(sp,LAB[k][0],LAB[k][1]); d.appendChild(sp); s.parentNode.insertBefore(d,s); });
+      var sp=document.createElement('span'); sp.style.background=LAB[k][2]; if(LAB[k][2]==='#9A3FE0'){sp.style.color='#fff'; sp.style.fontWeight='700'; sp.style.fontSize='13px';} var one=(k==='teachers'&&soloTeacher()); dual(sp,one?'Teacher':LAB[k][0],one?'Docent':LAB[k][1]); d.appendChild(sp); s.parentNode.insertBefore(d,s); });
     return true;
   }
   function place(){
@@ -2044,8 +2067,10 @@ ${cardsHtml}  </div>${dropinBelowHtml}
   function moveCard(){
     var card=document.querySelector('.sdc-facts-card'); if(!card||!geo) return false;
     try{ addTime(card); }catch(e){}
+    try{ singularTeacherKey(); }catch(e){}
+    try{ framePhotos(); }catch(e){}
     var jump=document.createElement('div'); jump.className='sfc-jump'; var lead=document.createElement('span'); dual(lead,'Jump to','Ga naar'); jump.appendChild(lead);
-    JUMP.forEach(function(j){ if(!found[j[0]]) return; var a=document.createElement('a'); dual(a,j[1],j[2]); a.href='#sdc-sec-'+j[0]; a.addEventListener('click',function(e){var t=document.getElementById('sdc-sec-'+j[0]); if(!t) return; e.preventDefault(); var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches; t.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'}); try{history.replaceState(null,'','#sdc-sec-'+j[0]);}catch(x){} }); jump.appendChild(a); });
+    var one=soloTeacher(); JUMP.forEach(function(j){ if(!found[j[0]]) return; var a=document.createElement('a'); if(j[0]==='teachers'&&one) dual(a,'Teacher','Docent'); else dual(a,j[1],j[2]); a.href='#sdc-sec-'+j[0]; a.addEventListener('click',function(e){var t=document.getElementById('sdc-sec-'+j[0]); if(!t) return; e.preventDefault(); var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches; t.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'}); try{history.replaceState(null,'','#sdc-sec-'+j[0]);}catch(x){} }); jump.appendChild(a); });
     card.appendChild(jump); card.classList.add('sfc-vert'); var w=document.createElement('div');
     w.appendChild(card); cardW=w; place();
     // Weglot swaps the hero words AFTER this runs (Dutch is longer): re-measure when the hero's text changes (text only, not styles, so no loop)
@@ -2131,7 +2156,7 @@ ${cardsHtml}  </div>${dropinBelowHtml}
     if(!labelled) labelled=labels();
     if(labelled){ var dup=document.querySelector('.wsep-prac .sec-label'); if(dup&&!dup.classList.contains('sdc-hide-dup')) dup.classList.add('sdc-hide-dup'); }   // the block's own PRACTICAL label repeats the new tab
     if(labelled&&!moved) moved=moveCard();
-    if(labelled&&moved){ partnerRow(); goodToKnow(); a11y(); }
+    if(labelled&&moved){ partnerRow(); goodToKnow(); a11y(); try{ framePhotos(); }catch(e){} }
     return labelled&&moved&&partnerDone&&gtkDone;
   }
   var iv=setInterval(function(){ if(run()||++n>80) clearInterval(iv); },250);
