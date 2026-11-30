@@ -2219,3 +2219,16 @@ ${cardsHtml}  </div>${dropinBelowHtml}
   }
   var n=0, iv=setInterval(function(){ if(run()||++n>80) clearInterval(iv); },250);
 })();
+
+// ─── Readability floor from the 30 Nov 2026 rendered sweep (_estate/audits/style-visual-2026-11-30/report.md; owner: "find other visibility issues on your own").
+// Teacher origin line was #888 on the yellow card (2.4:1); labels, chips and badges were 9-11.5px.
+(function(){ if(document.getElementById('wsep-floor')) return; var s=document.createElement('style'); s.id='wsep-floor';
+  s.textContent=[
+    'html.sdc-native [class$="-sc-origin"]{color:#4a4a4a!important}',
+    'html.sdc-native .wsep-prac .prac-item h4,html.sdc-native .sdc-gtk .prac-item h4{font-size:13px!important}',
+    'html.sdc-native [class$="-sc-chip"]{font-size:13px!important}',
+    'html.sdc-native [class$="-sc-badge"],html.sdc-native .sdc-launch-new{font-size:12.5px!important}',
+    'html.sdc-native .wsep-shoe-sub,html.sdc-native .wsep-shoe-buy-label,html.sdc-native .wsep-shoe-badge{font-size:12.5px!important}',
+    'html.sdc-native .sec-label,html.sdc-native p[style*="font-size:.65rem"],html.sdc-native p[style*="font-size:0.65rem"]{font-size:12.5px!important}'
+  ].join('\n');
+  (document.head||document.documentElement).appendChild(s); })();
