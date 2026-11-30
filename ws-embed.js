@@ -2185,3 +2185,37 @@ ${cardsHtml}  </div>${dropinBelowHtml}
 (function(){ if(document.getElementById('wsep-credit')) return; var s=document.createElement('style'); s.id='wsep-credit';
   s.textContent='html.sdc-native [class$="-sc-credit"],html.sdc-native [class*="-sc-credit "]{color:#4a4a4a!important;font-size:.78rem!important}';
   (document.head||document.documentElement).appendChild(s); })();
+
+// ─── "Two ways to start" beside the style description (owner 30 Nov 2026: Bhangra, Kathak; any page whose Spring tab has .ca-ways).
+// Desktop only (>=1024px): the description keeps its ~75-character lines in the left column, the two cards sit in the right column.
+// Phone and tablet keep the cards where they are, in the Classes section.
+(function(){
+  var css='.sdc-ways-side .ca-nl{display:none}html[lang^=nl] .sdc-ways-side .ca-nl{display:inline}html[lang^=nl] .sdc-ways-side .ca-en{display:none}'
+    +'.sdc-ways-side{background:none!important;padding:0!important;margin:0!important}'
+    +'.sdc-ways-side .ca-ways{margin:0!important;padding:0!important;border:0!important}'
+    +'.sdc-ways-side .ca-ways h4{margin:0 0 14px!important}'
+    +'.sdc-ways-side .ca-ways-grid{grid-template-columns:1fr!important;gap:16px!important}';
+  function run(){
+    var de=document.documentElement; if(!de.classList.contains('sdc-native')) return false;
+    if(document.querySelector('.sdc-ways-side')) return true;
+    var ways=document.querySelector('.ca-ways'); if(!ways) return false;
+    if(!window.matchMedia('(min-width:1024px)').matches) return true;
+    var secs=document.querySelectorAll('.page-section'); if(secs.length<2) return false;
+    var best=null,bn=0; [].forEach.call(secs[1].querySelectorAll('.sqs-html-content'),function(h){ var n=h.querySelectorAll(':scope>p').length; if(n>bn){bn=n;best=h;} });
+    if(!best) return false;
+    var p=best.querySelector(':scope>p'), mw=p?getComputedStyle(p).maxWidth:'none'; if(!mw||mw==='none') mw='75ch';
+    if(!document.getElementById('wsep-ways-side')){
+      // copy the cards' own styles (.sdc-light .ca-way…) to the new wrapper. The wrapper must NOT carry .sdc-light: a page rule
+      // (.fluid-engine:has(.sdc-light) > .fe-block {grid-row:1/2}) would put the heading and the text in one row, on top of each other.
+      var copied=''; [].forEach.call(document.styleSheets,function(sh){ try{ [].forEach.call(sh.cssRules,function(r){ var sel=r.selectorText;
+        if(sel&&/\.sdc-light \.ca-ways?\b/.test(sel)) copied+=r.cssText.replace(/\.sdc-light \.ca-way/g,'.sdc-ways-side .ca-way')+'\n'; }); }catch(e){} });
+      var st=document.createElement('style'); st.id='wsep-ways-side'; st.textContent=copied+css; document.head.appendChild(st); }
+    var box=document.createElement('div'); box.className='sdc-ways-side'; box.appendChild(ways);
+    [].forEach.call(best.children,function(c){ c.style.gridColumn='1'; });
+    best.style.setProperty('display','grid','important'); best.style.gridTemplateColumns='minmax(0,'+mw+') minmax(300px,1fr)'; best.style.columnGap='56px'; best.style.alignItems='start';
+    box.style.gridColumn='2'; box.style.gridRow='1 / span 30';
+    best.appendChild(box);
+    return true;
+  }
+  var n=0, iv=setInterval(function(){ if(run()||++n>80) clearInterval(iv); },250);
+})();
