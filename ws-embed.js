@@ -2161,3 +2161,22 @@ ${cardsHtml}  </div>${dropinBelowHtml}
   }
   var iv=setInterval(function(){ if(run()||++n>80) clearInterval(iv); },250);
 })();
+
+// ─── Teacher block: no empty space under it (owner 30 Nov 2026: "Too much gap between teacher and the rest", "Gaps exist for many other styles").
+// The Squarespace editor runs no scripts, so it shows every full bio open and sizes the block's grid rows to that (41-209 rows on 14 pages).
+// Live, the bios are folded, and the reserved rows stayed empty. When the teacher block is alone in its grid, the grid gets one row that
+// fits its content, so it grows again when a visitor opens a full bio. A grid shared with other blocks is left alone.
+(function(){
+  function fix(){
+    if(!document.documentElement.classList.contains('sdc-native')) return false;
+    var body=document.querySelector('[class*="-sc-body"]'); if(!body) return false;
+    var blk=body.closest('.fe-block'); if(!blk||!blk.parentNode) return false;
+    var grid=blk.parentNode, n=[].filter.call(grid.children,function(c){ return c.classList&&c.classList.contains('fe-block'); }).length;
+    if(n!==1) return true;
+    grid.style.setProperty('grid-template-rows','auto','important');
+    grid.style.setProperty('row-gap','0','important');
+    blk.style.setProperty('grid-row','1 / 2','important');
+    return true;
+  }
+  var n=0, iv=setInterval(function(){ if(fix()||++n>80) clearInterval(iv); },250);
+})();
