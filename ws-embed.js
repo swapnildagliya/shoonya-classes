@@ -2225,6 +2225,7 @@ ${cardsHtml}  </div>${dropinBelowHtml}
 (function(){ if(document.getElementById('wsep-floor')) return; var s=document.createElement('style'); s.id='wsep-floor';
   s.textContent=[
     'html.sdc-native [class$="-sc-origin"]{color:#4a4a4a!important}',
+    'html.sdc-native [data-section-theme="white"] .sqsrte-text-color--accent{color:#1a1a1a!important}',   // pink accent on white was 1.7:1 (Burlesque: HENDRIK LEBON)
     'html.sdc-native .wsep-prac .prac-item h4,html.sdc-native .sdc-gtk .prac-item h4{font-size:13px!important}',
     'html.sdc-native [class$="-sc-chip"]{font-size:13px!important}',
     'html.sdc-native [class$="-sc-badge"],html.sdc-native .sdc-launch-new{font-size:12.5px!important}',
