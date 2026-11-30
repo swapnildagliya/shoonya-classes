@@ -2233,3 +2233,46 @@ ${cardsHtml}  </div>${dropinBelowHtml}
     'html.sdc-native .sec-label,html.sdc-native p[style*="font-size:.65rem"],html.sdc-native p[style*="font-size:0.65rem"],html.sdc-native p[style*="font-size: 0.65rem"],html.sdc-native p[style*="font-size: .65rem"]{font-size:12.5px!important}'
   ].join('\n');
   (document.head||document.documentElement).appendChild(s); })();
+
+// ─── Teacher cards (owner 30 Nov 2026, Tap on a phone: "grey and dark smeared bands" + "so many teachers it takes a long time before you reach the class information").
+// 1. Logo cards (class *-logo): no blurred copy behind the logo, plain white instead (the blur of a white-background logo showed as grey bands).
+// 2. Pages with 3+ teacher cards, phones only: compact cards: photo 88px beside the name, the bio cut to 4 lines (Read full bio still opens all of it).
+(function(){
+  var css=[
+    'html.sdc-native [class*="-sc-photo"][class*="-logo"] img.sdc-ph-blur{display:none!important}',
+    'html.sdc-native [class*="-sc-photo"][class*="-logo"]{background:#fff!important}',
+    '@media(max-width:767px){',
+    ' html.sdc-native .sdc-many .sdc-card-c{display:grid!important;grid-template-columns:88px minmax(0,1fr);gap:12px 16px;padding:20px!important;box-sizing:border-box!important;align-items:center}',
+    ' html.sdc-native .sdc-many .sdc-card-c>[class*="-sc-body"]{display:contents!important}',
+    ' html.sdc-native .sdc-many .sdc-card-c>[class*="-sc-body"]::before{display:none!important}',
+    ' html.sdc-native .sdc-many .sdc-card-c>[class*="-sc-photo"]{grid-column:1;grid-row:1;width:88px!important;height:110px!important;margin:0!important}',
+    ' html.sdc-native .sdc-many .sdc-card-c>[class*="-sc-photo"] img.sdc-ph-blur{display:none!important}',
+    ' html.sdc-native .sdc-many .sdc-card-c [class*="-sc-head"]{grid-column:2;grid-row:1;margin:0!important;min-width:0}',
+    ' html.sdc-native .sdc-many .sdc-card-c [class*="-sc-head"] h3,html.sdc-native .sdc-many .sdc-card-c [class*="-sc-name"]{font-size:28px!important;line-height:1.1!important}',
+    ' html.sdc-native .sdc-many .sdc-card-c>[class*="-sc-body"]>*:not([class*="-sc-head"]){grid-column:1/-1;margin-top:0!important}',
+    ' html.sdc-native .sdc-many [class*="-sc-badge"]{position:static!important;display:inline-block!important;margin:6px 0 0!important;transform:none!important}',
+    ' html.sdc-native .sdc-many [class*="-sc-bio"]{display:-webkit-box!important;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:16px!important}',
+    ' html.sdc-native .sdc-many .sdc-card-c.sdc-logo-card>[class*="-sc-photo"]{grid-column:1/-1;width:100%!important;height:120px!important}',
+    ' html.sdc-native .sdc-many .sdc-card-c.sdc-logo-card [class*="-sc-head"]{grid-column:1/-1;grid-row:2}',
+    '}'].join('\n');
+  function run(){
+    if(!document.documentElement.classList.contains('sdc-native')) return false;
+    if(!document.querySelector('[class*="-sc-photo"]')) return false;
+    if(!document.getElementById('wsep-many')){ var s=document.createElement('style'); s.id='wsep-many'; s.textContent=css; document.head.appendChild(s); }
+    var phone=window.matchMedia('(max-width:767px)').matches;
+    [].forEach.call(document.querySelectorAll('[class$="-wrap"]'),function(w){
+      var cards=[].filter.call(w.children,function(c){ return c.querySelector&&c.querySelector('[class*="-sc-body"]'); });
+      if(cards.length<3) return;
+      w.classList.add('sdc-many');
+      cards.forEach(function(c){ c.classList.add('sdc-card-c'); var p=c.querySelector('[class*="-sc-photo"]'); if(!p) return;
+        var logo=/-logo/.test(p.className); if(logo) c.classList.add('sdc-logo-card');
+        if(!phone) return;   // the photo frame sets inline sizes; only phones get the compact ones
+        p.style.setProperty('aspect-ratio','auto','important'); p.style.removeProperty('width'); p.style.removeProperty('height');
+        if(!logo) [].forEach.call(p.querySelectorAll('img:not(.sdc-ph-blur)'),function(i){ i.style.setProperty('object-fit','cover','important'); });
+      });
+    });
+    return true;
+  }
+  // the photo frame (framePhotos) writes its inline sizes after load: run a few times so ours land last
+  var n=0, iv=setInterval(function(){ run(); if(++n>40) clearInterval(iv); },300);
+})();
