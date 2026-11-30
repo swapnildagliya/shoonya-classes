@@ -2229,6 +2229,6 @@ ${cardsHtml}  </div>${dropinBelowHtml}
     'html.sdc-native [class$="-sc-chip"]{font-size:13px!important}',
     'html.sdc-native [class$="-sc-badge"],html.sdc-native .sdc-launch-new{font-size:12.5px!important}',
     'html.sdc-native .wsep-shoe-sub,html.sdc-native .wsep-shoe-buy-label,html.sdc-native .wsep-shoe-badge{font-size:12.5px!important}',
-    'html.sdc-native .sec-label,html.sdc-native p[style*="font-size:.65rem"],html.sdc-native p[style*="font-size:0.65rem"]{font-size:12.5px!important}'
+    'html.sdc-native .sec-label,html.sdc-native p[style*="font-size:.65rem"],html.sdc-native p[style*="font-size:0.65rem"],html.sdc-native p[style*="font-size: 0.65rem"],html.sdc-native p[style*="font-size: .65rem"]{font-size:12.5px!important}'
   ].join('\n');
   (document.head||document.documentElement).appendChild(s); })();
