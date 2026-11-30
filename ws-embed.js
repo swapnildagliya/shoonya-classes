@@ -2180,3 +2180,8 @@ ${cardsHtml}  </div>${dropinBelowHtml}
   }
   var n=0, iv=setInterval(function(){ if(fix()||++n>80) clearInterval(iv); },250);
 })();
+
+// ─── Teacher photo credit readable on the yellow card (owner 30 Nov 2026: "Stijn is not visible"; #aaa on yellow was about 1.6:1).
+(function(){ if(document.getElementById('wsep-credit')) return; var s=document.createElement('style'); s.id='wsep-credit';
+  s.textContent='html.sdc-native [class$="-sc-credit"],html.sdc-native [class*="-sc-credit "]{color:#4a4a4a!important;font-size:.78rem!important}';
+  (document.head||document.documentElement).appendChild(s); })();
