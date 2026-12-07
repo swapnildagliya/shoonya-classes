@@ -2321,3 +2321,20 @@ ${cardsHtml}  </div>${dropinBelowHtml}
   ].join('\n');
   document.head.appendChild(s);
 })();
+
+// "Coming up" twice (owner 7 Dec 2026: "Why does this show up twice on some pages?"). Bhangra, Bollyfolk and Argentine Tango
+// keep an old COMING UP heading inside their events code block, right under the yellow section label. Hide that old one.
+(function(){
+  var n=0, iv=setInterval(function(){
+    var lab=document.getElementById('sdc-sec-events');
+    if(lab){
+      var top=lab.getBoundingClientRect().top;
+      [].forEach.call(document.querySelectorAll('.sqs-code-container p,.sqs-code-container h2,.sqs-code-container h3,.sqs-code-container h4'),function(x){
+        if(x.children.length||!/^\s*(coming up|binnenkort)\s*$/i.test(x.textContent)) return;
+        if(x.closest('.sdc-sec-label,.sfc-jump')) return;
+        var d=x.getBoundingClientRect().top-top; if(d>0&&d<260) x.style.setProperty('display','none','important');
+      });
+    }
+    if(++n>40) clearInterval(iv);
+  },300);
+})();
