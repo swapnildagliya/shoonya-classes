@@ -2329,10 +2329,10 @@ ${cardsHtml}  </div>${dropinBelowHtml}
     var lab=document.getElementById('sdc-sec-events');
     if(lab){
       var top=lab.getBoundingClientRect().top;
-      [].forEach.call(document.querySelectorAll('.sqs-code-container p,.sqs-code-container h2,.sqs-code-container h3,.sqs-code-container h4'),function(x){
-        if(x.children.length||!/^\s*(coming up|binnenkort)\s*$/i.test(x.textContent)) return;
+      [].forEach.call(document.querySelectorAll('.sqs-code-container p,.sqs-code-container h2,.sqs-code-container h3,.sqs-code-container h4,.sqs-html-content h2'),function(x){
+        if(x.children.length||!/^\s*(coming up|binnenkort|upcoming events|aankomende evenementen)\s*$/i.test(x.textContent)) return;
         if(x.closest('.sdc-sec-label,.sfc-jump')) return;
-        var d=x.getBoundingClientRect().top-top; if(d>0&&d<260) x.style.setProperty('display','none','important');
+        var d=x.getBoundingClientRect().top-top; if(d>0&&d<260){ var blk=x.closest('.sqs-html-content')&&x.closest('.sqs-block'); (blk&&blk.textContent.trim()===x.textContent.trim()?blk:x).style.setProperty('display','none','important'); }
       });
     }
     if(++n>40) clearInterval(iv);
