@@ -2279,3 +2279,23 @@ ${cardsHtml}  </div>${dropinBelowHtml}
   // the photo frame (framePhotos) writes its inline sizes after load: run a few times so ours land last
   var n=0, iv=setInterval(function(){ run(); if(++n>40) clearInterval(iv); },300);
 })();
+
+/* Level cards (owner 7 Dec 2026: "what is the point of the empty space, and the arrow landing on the next line?").
+   The grid used auto-fill, which keeps empty columns: two cards sat left and a wide empty gap sat before "Good to know",
+   and the cards shrank to ~248px so "Inschrijven voor deze les →" broke before the arrow.
+   Now: cards wrap as flex items of 280–340px, the card column is only as wide as its cards, "Good to know" sits right next to them. */
+(function(){
+  if(document.getElementById('wsep-cards')) return;
+  var s=document.createElement('style'); s.id='wsep-cards';
+  s.textContent=[
+    '@media(min-width:821px){',
+    ' html.sdc-native #sdcblk .ca-grid{display:flex!important;flex-wrap:wrap;gap:16px;grid-template-columns:none!important}',
+    ' html.sdc-native #sdcblk .ca-grid>.ca-card{flex:1 1 280px;max-width:340px;min-width:0}',
+    ' html.sdc-native #sdcblk .ca-card a:not(.ca-ics)>span{white-space:nowrap}',
+    '}',
+    '@media(min-width:1001px){',
+    ' html.sdc-native #sdcblk .ca-split{grid-template-columns:minmax(0,max-content) 330px!important;justify-content:start}',
+    '}'
+  ].join('\n');
+  document.head.appendChild(s);
+})();
