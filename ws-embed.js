@@ -2348,3 +2348,14 @@ ${cardsHtml}  </div>${dropinBelowHtml}
       var ph=i.parentNode, b=ph&&ph.querySelector('.sdc-ph-blur'); if(b){ b.remove(); i.style.setProperty('object-fit','cover','important'); } } }); }
   swap(); var iv=setInterval(function(){ swap(); if(++n>30) clearInterval(iv); },200);
 })();
+
+// Ioanna teacher photo (owner 8 Dec 2026: "it does need a color fix", picked B). The Squarespace code blocks
+// (Bachata Solo Style, Cuban Salsa) use a square photo that left a blurred band in the portrait frame; this is
+// the same photo cropped to 3:4 with a gentle colour fix.
+(function(){
+  var NEW='https://classes.shoonyadance.com/images/ioanna-petta-b.jpg', n=0;
+  function swap(){ [].forEach.call(document.querySelectorAll('img'),function(i){ if(/Ioanna\+Petta\.jpg/.test(i.getAttribute('src')||'')){ i.removeAttribute('srcset'); i.src=NEW; }
+    if(i.getAttribute('src')===NEW){ i.style.setProperty('object-position','50% 20%','important');
+      var ph=i.parentNode, b=ph&&ph.querySelector('.sdc-ph-blur'); if(b){ b.remove(); i.style.setProperty('object-fit','cover','important'); } } }); }
+  swap(); var iv=setInterval(function(){ swap(); if(++n>30) clearInterval(iv); },200);
+})();
