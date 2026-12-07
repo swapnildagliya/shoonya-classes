@@ -2293,7 +2293,7 @@ ${cardsHtml}  </div>${dropinBelowHtml}
     ' html.sdc-native #sdcblk .ca-grid>.ca-card{flex:1 1 280px;max-width:340px;min-width:0}',
     ' html.sdc-native #sdcblk .ca-card a:not(.ca-ics)>span{white-space:nowrap}',
     '}',
-    '@media(min-width:1001px){',
+    '@media(min-width:821px){',
     ' html.sdc-native #sdcblk .ca-split{grid-template-columns:minmax(0,max-content) 330px!important;justify-content:start}',
     '}'
   ].join('\n');
