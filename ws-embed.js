@@ -2338,3 +2338,13 @@ ${cardsHtml}  </div>${dropinBelowHtml}
     if(++n>40) clearInterval(iv);
   },300);
 })();
+
+// Yoga teacher photo (owner 7 Dec 2026: "I'd rather have a picture of me"; picked A, the gold whirl). The Squarespace code block
+// still points at the DIHP group-class photo; swap it before the photo frame copies the src for its backdrop.
+(function(){
+  var NEW='https://classes.shoonyadance.com/images/swapnil-dagliya-gold.jpg', n=0;
+  function swap(){ [].forEach.call(document.querySelectorAll('img'),function(i){ if(/Dihp\+yoga_Original/.test(i.getAttribute('src')||'')){ i.removeAttribute('srcset'); i.src=NEW; }
+    if(i.getAttribute('src')===NEW){ i.style.setProperty('object-position','50% 30%','important');
+      var ph=i.parentNode, b=ph&&ph.querySelector('.sdc-ph-blur'); if(b){ b.remove(); i.style.setProperty('object-fit','cover','important'); } } }); }
+  swap(); var iv=setInterval(function(){ swap(); if(++n>30) clearInterval(iv); },200);
+})();
