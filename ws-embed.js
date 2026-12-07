@@ -2112,6 +2112,20 @@ ${cardsHtml}  </div>${dropinBelowHtml}
     try{ new MutationObserver(go).observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){}
   })();
   function watchGtk(panel){ try{ var busy=false, t=null, mo=new MutationObserver(function(){ if(busy) return; clearTimeout(t); t=setTimeout(function(){ busy=true; try{ cleanGtk(panel); }catch(e){} setTimeout(function(){busy=false;},50); },120); }); mo.observe(panel,{childList:true,characterData:true,subtree:true}); }catch(e){} }
+  // pages where every weekday row holds exactly one class: put the days next to each other (Tap, Cuban Salsa keep a row per day)
+  function sideDays(){
+    var first=null;
+    [].forEach.call(document.querySelectorAll('#sdcblk section.ca-day'),function(sec){
+      if(sec.querySelector(':scope > .ca-days')) return;
+      var rows=[].filter.call(sec.children,function(c){ return c.classList&&c.classList.contains('ca-row'); });
+      if(rows.length<2) return;
+      if(!rows.every(function(r){ return r.querySelectorAll('.ca-card').length===1; })) return;
+      var box=document.createElement('div'); box.className='ca-days'; sec.insertBefore(box,rows[0]);
+      rows.forEach(function(r){ box.appendChild(r); });
+      if(!first&&sec.closest('.sdc-p-next')) first=box;
+    });
+    return first;
+  }
   function goodToKnow(){
     if(gtkDone) return true; var pr=pracRoot(); if(!pr) return false;
     var items=[].slice.call(pr.querySelectorAll('.prac-item,.wsep-pi-row')); var sec=pr.closest('.page-section');
@@ -2129,7 +2143,10 @@ ${cardsHtml}  </div>${dropinBelowHtml}
       watchGtk(panel);
       var row=null, rows=[].slice.call(document.querySelectorAll('#sdcblk .sdc-p-next .ca-row'));
       for(var i=0;i<rows.length;i++){ if(rows[i].querySelectorAll('.ca-grid .ca-card').length<=3){ row=rows[i]; break; } }
-      if(row){ var cards=row.querySelector('.ca-grid'); var split=document.createElement('div'); split.className='ca-split'; cards.parentNode.replaceChild(split,cards); split.appendChild(cards); split.appendChild(panel); }
+      // one class per day (owner 7 Dec 2026, Yoga/Bollyfolk): the days sit side by side, the panel after them
+      var side=sideDays();
+      if(side){ side.appendChild(panel); }
+      else if(row){ var cards=row.querySelector('.ca-grid'); var split=document.createElement('div'); split.className='ca-split'; cards.parentNode.replaceChild(split,cards); split.appendChild(cards); split.appendChild(panel); }
       else { var host=document.querySelector('#sdcblk .sdc-p-next .ca-spring')||document.querySelector('#sdcblk .sdc-p-next'); if(host){ panel.className+=' sdc-gtk-below'; host.appendChild(panel); } }
     }
     // keep the same guidance under the current term too (the first panel is only inside 'next semester')
@@ -2295,7 +2312,12 @@ ${cardsHtml}  </div>${dropinBelowHtml}
     '}',
     '@media(min-width:821px){',
     ' html.sdc-native #sdcblk .ca-split{grid-template-columns:minmax(0,max-content) 330px!important;justify-content:start}',
-    '}'
+    ' html.sdc-native #sdcblk .ca-days{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 32px}',
+    ' html.sdc-native #sdcblk .ca-days>.ca-row{flex:1 1 300px;max-width:480px;min-width:0;padding-top:4px!important;border-top:0!important}',
+    ' html.sdc-native #sdcblk .ca-days .ca-grid>.ca-card{flex:1 1 100%;max-width:none}',
+    ' html.sdc-native #sdcblk .ca-days>.sdc-gtk{flex:0 0 330px;margin-top:0}',
+    '}',
+    '@media(max-width:820px){ html.sdc-native #sdcblk .ca-days>.sdc-gtk{margin-top:28px} }'
   ].join('\n');
   document.head.appendChild(s);
 })();
