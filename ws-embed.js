@@ -2443,6 +2443,10 @@ ${cardsHtml}  </div>${dropinBelowHtml}
   (document.head||document.documentElement).appendChild(st);
   var ta=document.createElement('textarea');
   function dec(s){ ta.innerHTML=s; return ta.value; }
+  var MEN=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],
+      MNL=['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'],
+      MI={jan:0,feb:1,mar:2,maa:2,mrt:2,apr:3,may:4,mei:4,jun:5,jul:6,aug:7,sep:8,oct:9,okt:9,nov:10,dec:11};
+  function lang(){ try{ if(window.Weglot&&Weglot.getCurrentLang) return Weglot.getCurrentLang(); }catch(e){} return (document.documentElement.lang||'en').slice(0,2); }
   function fix(){
     [].forEach.call(document.querySelectorAll('.summary-block-wrapper[class*="collection-type-events"]'),function(w){
       var items=w.querySelectorAll('.summary-item');
@@ -2462,6 +2466,12 @@ ${cardsHtml}  </div>${dropinBelowHtml}
       [].forEach.call(items,function(it){
         var d=it.querySelector('.summary-thumbnail-event-date-day');
         if(d){ d.setAttribute('data-wg-notranslate',''); var n=(d.textContent.match(/\d{1,2}/)||[])[0]; if(n && d.textContent.trim()!==n) d.textContent=n; }
+        // Month stays a short form in both languages (owner 8 Dec 2026 "Yes, fix both": Weglot wrote "FEBRUARI",
+        // which made that badge wider than the others). EN jan…dec, NL jan feb mrt apr mei jun jul aug sep okt nov dec.
+        var mo=it.querySelector('.summary-thumbnail-event-date-month');
+        if(mo){ mo.setAttribute('data-wg-notranslate','');
+          var k=MI[mo.textContent.trim().toLowerCase().slice(0,3)];
+          if(k!==undefined){ var want=(lang()==='nl'?MNL:MEN)[k]; if(mo.textContent.trim()!==want) mo.textContent=want; } }
         var a=it.querySelector('a[data-title]'), t=it.querySelector('.summary-title-link')||it.querySelector('.summary-title');
         if(t){ t.setAttribute('data-wg-notranslate',''); var o=a&&dec(a.getAttribute('data-title')); if(o && t.textContent.trim()!==o) t.textContent=o; }
         [].forEach.call(it.querySelectorAll('.summary-metadata--secondary'),function(m){ m.setAttribute('data-wg-notranslate',''); });
@@ -2526,6 +2536,8 @@ ${cardsHtml}  </div>${dropinBelowHtml}
     'html.sdc-native [class$="-sc-badge"],html.sdc-native [class*="-sc-badge "],html.sdc-native .sdc-launch-new{font-size:14px!important}',
     'html.sdc-native [class$="-sc-credit"],html.sdc-native [class*="-sc-credit "]{font-size:14px!important}',
     'html.sdc-native .wsep-prac .wsep-shoe-note,html.sdc-native .wsep-prac .wsep-shoe-sub,html.sdc-native .wsep-prac .wsep-shoe-badge,html.sdc-native .wsep-prac .wsep-shoe-buy-label{font-size:14px!important}',
+    // Shoe brand names and the where-to-buy shops (Flamenco) were still .83rem = 13.3px; owner 8 Dec 2026 "Yes, fix both".
+    'html.sdc-native .wsep-prac .wsep-shoe-name,html.sdc-native .wsep-prac .wsep-shoe-buy-list{font-size:14px!important}',
     '.sqs-block-code div[style*="border-left:4px solid #1a1a1a"] div[style*="font-size:.85rem"]{font-size:16px!important}',
     '.sqs-block-code div[style*="border-left:4px solid #1a1a1a"] div[style*="font-size:.8rem"]{font-size:15px!important}',
     '@media(min-width:1001px){html.sdc-native .sdc-gtk-below{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:0}',
