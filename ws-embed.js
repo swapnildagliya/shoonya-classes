@@ -2491,28 +2491,45 @@ ${cardsHtml}  </div>${dropinBelowHtml}
 // Audit: Design System/higgsfield-hero-audit/AUDIT.md. Board: Design System/higgsfield-hero-audit/vertical-video-panel.jpg
 (function(){
   var p=location.pathname.replace(/^\/nl(?=\/)/,'').replace(/\/+$/,'');
-  var V={'/afrikaanse-congolese-dans-gent':1,'/argentijnse-tango-danslessen-gent':1,'/ballet-voor-volwassenen-in-gent':1,'/lindy-hop-danslessen-in-gent':1,'/solo-jazz-danslessen-in-gent':1};
+  var V={'/afrikaanse-congolese-dans-gent':'hero-african-congolese.mp4','/argentijnse-tango-danslessen-gent':'hero-argentine-tango.mp4','/ballet-voor-volwassenen-in-gent':'hero-ballet.mp4','/lindy-hop-danslessen-in-gent':'hero-lindy-hop.mp4','/solo-jazz-danslessen-in-gent':'hero-solo-jazz.mp4'};
+  var VB='https://classes.shoonyadance.com/videos/';
+  // In the panel the Squarespace stream dropped to its 360p copy near the clip end and stalled at every loop. The panel
+  // plays our own copy of the same clip instead (608x1080, 30 fps, crossfaded so the loop has no seam; Ballet and Solo
+  // Jazz have Squarespace's half speed baked in from the 60 fps original). Phones keep the Squarespace player.
+  function own(f,on){ var o=f.querySelector('video.sdc-hero-vid'), pl=f.querySelector('.sqs-video-background-native__video-player');
+    if(on){ if(!o){ o=document.createElement('video'); o.className='sdc-hero-vid'; o.muted=true; o.defaultMuted=true; o.loop=true; o.autoplay=true; o.playsInline=true;
+        o.setAttribute('muted',''); o.setAttribute('playsinline',''); o.setAttribute('aria-hidden','true'); o.preload='auto';
+        o.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1;background:#000';
+        o.style.setProperty('filter','none','important');   // Squarespace's blur rule also targets any video in the container on touch widths
+        // Squarespace re-applies its filter to every child of this container (on init and on resize): keep ours clear
+        if(window.MutationObserver) new MutationObserver(function(){ if(o.style.getPropertyValue('filter')!=='none'||o.style.getPropertyPriority('filter')!=='important') o.style.setProperty('filter','none','important'); }).observe(o,{attributes:true,attributeFilter:['style']});
+        o.src=VB+V[p]; f.appendChild(o); }
+      if(o.paused){ var pr=o.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+      if(pl) pl.style.setProperty('visibility','hidden','important');
+      var sv=pl&&pl.querySelector('video'); if(sv&&!sv.paused) sv.pause();
+    } else { if(o) o.remove(); if(pl) pl.style.removeProperty('visibility'); var sv2=pl&&pl.querySelector('video'); if(sv2&&sv2.paused){ var q=sv2.play(); if(q&&q.catch) q.catch(function(){}); } } }
   if(!V[p]) return;
   var PROPS=['left','top','right','bottom','width','height'];
   function hero(){ return document.querySelector('section.page-section'); }
   function lay(){ var s=hero(), f=s&&s.querySelector('.section-background .sqs-video-background-native'); if(!f) return false;
-    var v=f.querySelector('video'), ar=(v&&v.videoWidth&&v.videoHeight)?v.videoWidth/v.videoHeight:0.5625;
+    var v=f.querySelector('.sqs-video-background-native__video-player video')||f.querySelector('video'), ar=(v&&v.videoWidth&&v.videoHeight)?v.videoWidth/v.videoHeight:0.5625;
     var hdr=document.querySelector('header'), sr=s.getBoundingClientRect(), W=window.innerWidth;
     var hb=hdr?Math.max(0,Math.round(hdr.getBoundingClientRect().bottom-sr.top)):0;
     var blocks=[].filter.call(s.querySelectorAll('.fluid-engine .fe-block'),function(fb){ return fb.querySelector('h1,p'); });
     var pl=f.querySelector('.sqs-video-background-native__video-player')||f;
     blocks.forEach(function(fb){ fb.style.left=''; }); PROPS.forEach(function(k){ f.style.removeProperty(k); }); pl.style.removeProperty('filter');
-    if(W<768||ar>=1) return true;   // phones: the video already fills a tall hero
-    var H=sr.height, ih=Math.max(300,Math.round(H-hb-48)), iw=Math.round(ih*ar), L=Math.round(W*0.04);
+    if(W<768||ar>=1){ own(f,false); return true; }   // phones: the Squarespace video already fills a tall hero
+    var H=sr.height, ih=Math.max(160,Math.round(H-hb-48)), iw=Math.round(ih*ar), L=Math.round(W*0.04);
     var cb=f.offsetParent?f.offsetParent.getBoundingClientRect():sr;   // the .section-background box
     f.style.setProperty('left',Math.round(sr.left+L-cb.left)+'px','important'); f.style.setProperty('top',Math.round(sr.top+hb+24-cb.top)+'px','important');
     f.style.setProperty('width',iw+'px','important'); f.style.setProperty('height',ih+'px','important');
     f.style.setProperty('right','auto','important'); f.style.setProperty('bottom','auto','important');
-    pl.style.setProperty('filter','none','important');   // the Squarespace blur (4.5px) only hid the blown-up band; the whole video stays sharp
+    pl.style.setProperty('filter','none','important');   // the Squarespace blur only hid the blown-up band; the whole video stays sharp
+    own(f,true);
     var card=s.querySelector('.sdc-facts-card'), C=(card&&W>1000)?card.getBoundingClientRect().left:W, mid=(L+iw+C)/2;
     blocks.forEach(function(fb){ var r=fb.getBoundingClientRect(); if(getComputedStyle(fb).position==='static') fb.style.position='relative'; fb.style.left=Math.round(mid-(r.left+r.width/2))+'px'; });
     return true; }
-  var n=0, iv=setInterval(function(){ if(lay()){ var v=hero().querySelector('.section-background video'); if(v&&!v.__sdcV){ v.__sdcV=1; v.addEventListener('loadedmetadata',function(){ setTimeout(lay,50); }); } } if(++n>25) clearInterval(iv); },200);
+  var n=0, iv=setInterval(function(){ if(lay()){ var v=hero().querySelector('.section-background .sqs-video-background-native__video-player video'); if(v&&!v.__sdcV){ v.__sdcV=1; v.addEventListener('loadedmetadata',function(){ setTimeout(lay,50); }); } } if(++n>25) clearInterval(iv); },200);
   var t; window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(lay,150); });
   window.addEventListener('load',function(){ setTimeout(lay,300); setTimeout(lay,1500); });
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(lay,100); });
