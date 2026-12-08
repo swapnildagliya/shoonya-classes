@@ -2508,3 +2508,29 @@ ${cardsHtml}  </div>${dropinBelowHtml}
   // the Dutch switch rewrites the hero words: re-centre when the text changes
   var mo, s0=hero(); if(window.MutationObserver&&s0){ new MutationObserver(function(){ clearTimeout(mo); mo=setTimeout(lay,300); }).observe(s0,{characterData:true,childList:true,subtree:true}); }
 })();
+
+// Readability and layout fixes from the style-page review, owner 8 Dec 2026 "yes, start with the code fixes"
+// (Shoonya SEO/style-page-review-2026-12-07.md, R1 R2 E2 R3).
+// R1: calendar notes ("free trial", "No class"), teacher-card badges and photo credits, the "New" tag and the shoe
+//     lists were 12-12.5px; now 14px. Squarespace's own cookie bar, newsletter form and video controls are left alone.
+// R2: the "Free tap shoes for beginners" box (inline styles in the Tap page's code block) was 13.6/12.8px; now 16/15px.
+// E2: "Good to know" under a full row of class cards was capped at 760px with the other half empty; on desktop it now
+//     spans the row with its items in two columns (each column keeps a readable line length).
+// R3: on phones the chat button sat on the right end of the facts card's rows (Lindy Hop: the price); the values now
+//     stop short of the button's column.
+(function(){
+  var st=document.createElement('style'); st.id='sdc-readability';
+  st.textContent=[
+    'html.sdc-native #sdcblk .ca-dline em{font-size:14px!important}',
+    'html.sdc-native [class$="-sc-badge"],html.sdc-native [class*="-sc-badge "],html.sdc-native .sdc-launch-new{font-size:14px!important}',
+    'html.sdc-native [class$="-sc-credit"],html.sdc-native [class*="-sc-credit "]{font-size:14px!important}',
+    'html.sdc-native .wsep-prac .wsep-shoe-note,html.sdc-native .wsep-prac .wsep-shoe-sub,html.sdc-native .wsep-prac .wsep-shoe-badge,html.sdc-native .wsep-prac .wsep-shoe-buy-label{font-size:14px!important}',
+    '.sqs-block-code div[style*="border-left:4px solid #1a1a1a"] div[style*="font-size:.85rem"]{font-size:16px!important}',
+    '.sqs-block-code div[style*="border-left:4px solid #1a1a1a"] div[style*="font-size:.8rem"]{font-size:15px!important}',
+    '@media(min-width:1001px){html.sdc-native .sdc-gtk-below{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:0}',
+    ' html.sdc-native .sdc-gtk-below>.hd{grid-column:1/-1}',
+    ' html.sdc-native .sdc-gtk-below>:not(.hd):nth-child(odd){border-left:1px solid rgba(0,0,0,.15)!important}}',
+    '@media(max-width:767px){html.sdc-native .sdc-facts-card.sfc-vert .sfc-c{padding-right:62px}}'
+  ].join('\n');
+  (document.head||document.documentElement).appendChild(st);
+})();
