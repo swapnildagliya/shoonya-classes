@@ -2380,3 +2380,45 @@ ${cardsHtml}  </div>${dropinBelowHtml}
       var ph=i.parentNode, b=ph&&ph.querySelector('.sdc-ph-blur'); if(b) b.remove(); i.style.setProperty('object-fit','cover','important'); } }); }
   swap(); var iv=setInterval(function(){ swap(); if(++n>30) clearInterval(iv); },200);
 })();
+
+// Hero photos for three style pages that opened on plain black (owner 8 Dec 2026: "Put live - Pilates C").
+// Oriental Flow + Bachata Solo Style: a wide picture (the approved photo on the left, fading into the black, already
+// darkened 30% in the file) as the hero background. Pilates for Dancers: Lenka's photo as a panel beside the title,
+// no darkening; on phones the photo sits above the title. Board: Design System/higgsfield-hero-audit/black-hero-options.jpg
+(function(){
+  var B='https://classes.shoonyadance.com/images/', p=location.pathname.replace(/^\/nl(?=\/)/,'').replace(/\/+$/,'');
+  var BG={'/oriental-flow-gent':'hero-oriental-flow.jpg','/bachata-solo-style-gent':'hero-bachata-solo-style.jpg'};
+  var PANEL={'/pilates-voor-dansers-gent':{src:'hero-pilates-lenka.jpg',alt:'Lenka Badriyah, teacher of Pilates for Dancers'}};
+  if(!BG[p]&&!PANEL[p]) return;
+  function hero(){ return document.querySelector('section.page-section'); }
+  function bg(){ var s=hero(), b=s&&s.querySelector('.section-background'); if(!b) return false;
+    if(b.querySelector('img.sdc-hero-bg')) return true;
+    var i=new Image(); i.className='sdc-hero-bg'; i.alt=''; i.decoding='async';
+    i.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 50%;display:block;opacity:0;transition:opacity .4s';
+    i.onload=function(){ i.style.opacity='1'; }; i.src=B+BG[p]; b.appendChild(i); return true; }
+  function lay(){ var s=hero(), i=s&&s.querySelector('img.sdc-hero-panel'); if(!i) return;
+    var cw=s.querySelector('.content-wrapper'), hdr=document.querySelector('header'), st=s.getBoundingClientRect().top;
+    var hb=hdr?Math.max(0,Math.round(hdr.getBoundingClientRect().bottom-st)):0, W=window.innerWidth;
+    var blocks=[].filter.call(s.querySelectorAll('.fluid-engine .fe-block'),function(fb){ return fb.querySelector('h1,p'); });
+    blocks.forEach(function(fb){ fb.style.left=''; }); if(cw) cw.style.paddingTop='';
+    if(W>=768){   // laptop and tablet: photo panel on the left, title and text centred between it and the facts card
+      var H=s.getBoundingClientRect().height, ih=Math.max(300,Math.round(H-hb-48)), iw=Math.round(ih*0.76), L=Math.round(W*0.04);
+      i.style.cssText='position:absolute;left:'+L+'px;top:'+(hb+24)+'px;width:'+iw+'px;height:'+ih+'px;object-fit:cover;object-position:50% 0%;display:block;z-index:2';
+      var card=s.querySelector('.sdc-facts-card'), C=(card&&W>1000)?card.getBoundingClientRect().left:W, mid=(L+iw+C)/2;
+      blocks.forEach(function(fb){ var r=fb.getBoundingClientRect(); if(getComputedStyle(fb).position==='static') fb.style.position='relative'; fb.style.left=Math.round(mid-(r.left+r.width/2))+'px'; });
+    } else {      // phone: photo above the title
+      var ph=Math.round(Math.min(400,(W-46)*1.16));
+      i.style.cssText='position:absolute;left:23px;top:'+(hb+22)+'px;width:calc(100% - 46px);height:'+ph+'px;object-fit:cover;object-position:50% 0%;display:block;z-index:2';
+      if(cw) cw.style.paddingTop=(parseFloat(getComputedStyle(cw).paddingTop)+ph+8)+'px';
+    } }
+  function panel(){ var s=hero(); if(!s||!s.querySelector('.content-wrapper')) return false;
+    if(!s.querySelector('img.sdc-hero-panel')){ var i=new Image(); i.className='sdc-hero-panel'; i.alt=PANEL[p].alt; i.decoding='async'; i.src=B+PANEL[p].src;
+      if(getComputedStyle(s).position==='static') s.style.position='relative'; s.appendChild(i); }
+    lay(); return true; }
+  var run=BG[p]?bg:panel, n=0, iv=setInterval(function(){ if(run()&&BG[p]) clearInterval(iv); if(++n>25) clearInterval(iv); },200);
+  if(PANEL[p]){ var t; window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(lay,150); });
+    window.addEventListener('load',function(){ setTimeout(lay,300); setTimeout(lay,1500); });
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(lay,100); });
+    // the Dutch switch rewrites the hero words (longer title): re-centre when the text changes
+    var mo, s0=hero(); if(window.MutationObserver&&s0){ new MutationObserver(function(){ clearTimeout(mo); mo=setTimeout(lay,300); }).observe(s0,{characterData:true,childList:true,subtree:true}); } }
+})();
