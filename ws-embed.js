@@ -2422,3 +2422,53 @@ ${cardsHtml}  </div>${dropinBelowHtml}
     // the Dutch switch rewrites the hero words (longer title): re-centre when the text changes
     var mo, s0=hero(); if(window.MutationObserver&&s0){ new MutationObserver(function(){ clearTimeout(mo); mo=setTimeout(lay,300); }).observe(s0,{characterData:true,childList:true,subtree:true}); } }
 })();
+
+// Coming up panels (Squarespace event summary blocks), owner 8 Dec 2026 "yes, start with 1 and 2"
+// (Shoonya SEO/style-page-review-2026-12-07.md, N1 + E1).
+// N1: in Dutch, Weglot turned the badge day "23" into "23 januari", which spilled out of the badge, and machine-
+//     translated event names ("Retourreis naar Cuba"). The day stays a number (the month still translates) and the
+//     event title and categories stay as published.
+// E1: with a single event the yellow panel was ~75% empty; on desktop that event is shown as a wide card.
+(function(){
+  var st=document.createElement('style'); st.id='sdc-coming-up';
+  st.textContent="@media (min-width:768px){"
+   +".sdc-cu-one .summary-item-list{height:auto!important;}"
+   +".sdc-cu-one .summary-item{position:static!important;width:auto!important;height:auto!important;display:flex!important;align-items:center;gap:48px;text-align:left!important;}"
+   +".sdc-cu-one .summary-thumbnail-outer-container{flex:0 0 340px;width:340px!important;margin:0!important;}"
+   +".sdc-cu-one .summary-content{flex:1 1 auto;text-align:left!important;margin:0!important;padding:0!important;}"
+   +".sdc-cu-one .summary-title,.sdc-cu-one .summary-title a{font-size:30px!important;line-height:1.2!important;margin:0 0 12px!important;text-align:left!important;}"
+   +".sdc-cu-one .summary-metadata-container,.sdc-cu-one .summary-metadata-item{font-size:17px!important;text-align:left!important;}"
+   +"}";
+  (document.head||document.documentElement).appendChild(st);
+  var ta=document.createElement('textarea');
+  function dec(s){ ta.innerHTML=s; return ta.value; }
+  function fix(){
+    [].forEach.call(document.querySelectorAll('.summary-block-wrapper[class*="collection-type-events"]'),function(w){
+      var items=w.querySelectorAll('.summary-item');
+      if(items.length===1) w.classList.add('sdc-cu-one'); else w.classList.remove('sdc-cu-one');
+      // Same gap under the label on every page (owner 8 Dec: "All Binnenkort spacing and padding are not the same?"):
+      // the panel sat 1-5 grid rows down, under old headings that are now hidden. When it is the only visible block
+      // in its section, those empty rows are collapsed so it starts at the top like on most pages.
+      var fe=w.closest('.fe-block'), grid=fe&&fe.parentElement;
+      if(grid && !grid.hasAttribute('data-sdc-cu')){
+        var others=[].filter.call(grid.children,function(c){ return c!==fe && c.classList.contains('fe-block'); });
+        var empty=others.every(function(c){ var bl=c.querySelector('.sqs-block'); return !bl || getComputedStyle(bl).display==='none' || (!c.innerText.trim() && !c.querySelector('img,iframe,video,svg')); });
+        if(empty){ grid.setAttribute('data-sdc-cu','');
+          others.forEach(function(c){ c.style.setProperty('display','none','important'); });
+          grid.style.setProperty('grid-template-rows','auto','important'); grid.style.setProperty('grid-auto-rows','auto','important');
+          fe.style.setProperty('grid-row','1 / 2','important'); }
+      }
+      [].forEach.call(items,function(it){
+        var d=it.querySelector('.summary-thumbnail-event-date-day');
+        if(d){ d.setAttribute('data-wg-notranslate',''); var n=(d.textContent.match(/\d{1,2}/)||[])[0]; if(n && d.textContent.trim()!==n) d.textContent=n; }
+        var a=it.querySelector('a[data-title]'), t=it.querySelector('.summary-title-link')||it.querySelector('.summary-title');
+        if(t){ t.setAttribute('data-wg-notranslate',''); var o=a&&dec(a.getAttribute('data-title')); if(o && t.textContent.trim()!==o) t.textContent=o; }
+        [].forEach.call(it.querySelectorAll('.summary-metadata--secondary'),function(m){ m.setAttribute('data-wg-notranslate',''); });
+      });
+    });
+  }
+  var q=null; function soon(){ if(q) return; q=setTimeout(function(){ q=null; try{fix();}catch(e){} },60); }
+  try{ new MutationObserver(soon).observe(document.documentElement,{childList:true,subtree:true,characterData:true}); }catch(e){}
+  try{ if(window.Weglot&&Weglot.on) Weglot.on('languageChanged',soon); }catch(e){}
+  soon();
+})();
