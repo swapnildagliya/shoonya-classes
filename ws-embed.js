@@ -248,8 +248,7 @@
           { name: 'Begoña Cervera', note: 'Beautiful — mostly high heels' },
           { name: 'Menkes',         note: 'Reliable professional brand' },
           { name: 'Artefyl',        note: 'Sturdy but hard sole' },
-          { name: 'Sodanza',        note: 'Semi-professional, lower price' },
-          { name: 'Gladys',         note: 'Not recommended — avoid', warn: true }
+          { name: 'Sodanza',        note: 'Semi-professional, lower price' }
         ],
         advice: 'Invest in a professional-level shoe — it improves your dancing immediately. Avoid open-sided models. Chapins (lace boots) are a great alternative to heels. Max heel height 5 cm. Width: normal (A) or extra wide (AA). Material: leather lasts longer, suede adapts faster. Some shoes take weeks to break in — borrow from a classmate before buying online.',
         whereToBuy: [
@@ -1310,9 +1309,9 @@ const WS_SEO = {
   'Ballet':                { title: 'Adult Ballet Classes in Ghent | Shoonya Dance Centre',             description: 'Ballet for adults in Ghent with Shirley De Muer — graduate of the Royal Ballet School of Antwerp. Technique, posture, and musicality for all levels.' },
   'Contemporary dance':    { title: 'Contemporary & Ballet Training in Ghent | Shoonya Dance Centre',   description: 'Morning contemporary and ballet training in Ghent for professional and semi-professional dancers, with Tono Ferriol. Monday and Thursday, flexible class passes.' },
   'Kizomba':               { title: 'Kizomba Classes in Ghent | Shoonya Dance Centre',                 description: 'Kizomba in Ghent with Sonja KikiZomba — Belgium\'s pioneer of Kizomba teaching since 2006. Levels 2, 3 and 4. Authentic Angolan partner dance, Ghent.' },
-  'Bachata':               { title: 'Bachata Classes in Ghent | Shoonya Dance Centre',                 description: 'Bachata classes in Ghent with World Champion Alex and Lenka Badriyah. Dominican partner dance — rhythm, connection, and confidence. All levels, Gent.' },
-  'Cuban Salsa':           { title: 'Cuban Salsa Classes in Ghent | Shoonya Dance Centre',             description: 'Cuban Salsa (Casino) in Ghent with World Champion Alex and Ioanna. Circular partner dance rooted in son cubano. All levels from beginner to advanced.' },
-  'Rueda de Casino':       { title: 'Rueda de Casino Classes in Ghent | Shoonya Dance Centre',         description: 'Rueda de Casino in Ghent — Cuban Salsa in a circle with partner changes. With World Champion Alex and Ioanna. Pre-req: 2 seasons of Cuban Salsa.' },
+  'Bachata':               { title: 'Bachata Classes in Ghent | Shoonya Dance Centre',                 description: 'Bachata classes in Ghent with 3× World Champion Alex and Lenka Badriyah. Dominican partner dance — rhythm, connection, and confidence. All levels, Gent.' },
+  'Cuban Salsa':           { title: 'Cuban Salsa Classes in Ghent | Shoonya Dance Centre',             description: 'Cuban Salsa (Casino) in Ghent with 3× World Champion Alex and Ioanna. Circular partner dance rooted in son cubano. All levels from beginner to advanced.' },
+  'Rueda de Casino':       { title: 'Rueda de Casino Classes in Ghent | Shoonya Dance Centre',         description: 'Rueda de Casino in Ghent — Cuban Salsa in a circle with partner changes. With 3× World Champion Alex and Ioanna. Pre-req: 2 seasons of Cuban Salsa.' },
   'Lindy Hop':             { title: 'Lindy Hop Classes in Ghent | Shoonya Dance Centre',               description: 'Lindy Hop swing dance classes in Ghent with Upside Down — Ghent\'s own swing & jazz organisation. All levels, everybody leads and follows. September 2026.' },
   'Solo Jazz':             { title: 'Solo Jazz Dance Classes in Ghent | Shoonya Dance Centre',         description: 'Solo Jazz in Ghent — Harlem steps, swing vocabulary and improvisation with the Upside Down team. Open level, no experience needed. September 2026, Gent.' },
   'Jazzy Workout':         { title: 'Jazzy Workout Classes in Ghent | Shoonya Dance Centre',           description: 'Jazzy Workout in Ghent — jazz dance and swing movement in a feel-good fitness class. Taught by the Upside Down team. No partner needed, all levels welcome.' },
