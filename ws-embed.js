@@ -2359,3 +2359,24 @@ ${cardsHtml}  </div>${dropinBelowHtml}
       var ph=i.parentNode, b=ph&&ph.querySelector('.sdc-ph-blur'); if(b){ b.remove(); i.style.setProperty('object-fit','cover','important'); } } }); }
   swap(); var iv=setInterval(function(){ swap(); if(++n>30) clearInterval(iv); },200);
 })();
+
+// Teacher photos that were not 3:4 and showed blurred bands in the portrait frame (owner 8 Dec 2026, picks from
+// Shoonya SEO/style-page-review-2026-12-07.md; Alexandre: "use full body then"). Same idea as Ioanna's block above:
+// the live Squarespace image (matched by its file name, only inside teacher cards) is pointed at a 3:4 file here.
+(function(){
+  var B='https://classes.shoonyadance.com/images/', MAP={
+    '708A4410leylahesna_AnnSofie.jpg':'ann-sofie-van-enis-34.jpg',
+    'DSC04522.JPG':'nathalie-el-ghoul-34.jpg',
+    'LUT.jpg':'lut-vermeulen-34.jpg',
+    'Alexandre.jpg':'alexandre-34.jpg',
+    'Teddy.jpg':'teddy-34.jpg',
+    'Jordan+Tap.jpeg':'jordan-souvandjiev-34.jpg',
+    'IMG_4724+2.jpg':'swapnil-dagliya-gidf-34.jpg'
+  }, n=0;
+  function swap(){ [].forEach.call(document.querySelectorAll('[role=region][aria-label$="teacher profile"] img:not(.sdc-ph-blur)'),function(i){
+    var s=(i.getAttribute('src')||'').split('?')[0], f=s.slice(s.lastIndexOf('/')+1);
+    if(MAP[f]){ i.removeAttribute('srcset'); i.src=B+MAP[f]; }
+    if((i.getAttribute('src')||'').indexOf(B)===0 && /-34\.jpg$/.test(i.getAttribute('src'))){
+      var ph=i.parentNode, b=ph&&ph.querySelector('.sdc-ph-blur'); if(b) b.remove(); i.style.setProperty('object-fit','cover','important'); } }); }
+  swap(); var iv=setInterval(function(){ swap(); if(++n>30) clearInterval(iv); },200);
+})();
