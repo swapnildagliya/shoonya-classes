@@ -2371,7 +2371,8 @@ ${cardsHtml}  </div>${dropinBelowHtml}
     'Alexandre.jpg':'alexandre-34.jpg',
     'Teddy.jpg':'teddy-34.jpg',
     'Jordan+Tap.jpeg':'jordan-souvandjiev-34.jpg',
-    'IMG_4724+2.jpg':'swapnil-dagliya-gidf-34.jpg'
+    'IMG_4724+2.jpg':'swapnil-dagliya-gidf-34.jpg',
+    'Joseph.png':'joseph-saidi-simako-34.jpg'
   }, n=0;
   function swap(){ [].forEach.call(document.querySelectorAll('[role=region][aria-label$="teacher profile"] img:not(.sdc-ph-blur)'),function(i){
     var s=(i.getAttribute('src')||'').split('?')[0], f=s.slice(s.lastIndexOf('/')+1);
