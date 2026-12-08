@@ -2472,3 +2472,39 @@ ${cardsHtml}  </div>${dropinBelowHtml}
   try{ if(window.Weglot&&Weglot.on) Weglot.on('languageChanged',soon); }catch(e){}
   soon();
 })();
+
+// Vertical hero videos shown whole on laptops and tablets (owner 8 Dec 2026, same pattern as Pilates "C").
+// Five style pages run a phone video (1080x1920) as the hero background; in the wide slot only its middle band showed.
+// From 768 px the existing Squarespace video container becomes a portrait panel on the left (the native player keeps
+// running, nothing is moved) without the Squarespace blur, and the title and text are centred between it and the facts card. Phones unchanged.
+// Audit: Design System/higgsfield-hero-audit/AUDIT.md. Board: Design System/higgsfield-hero-audit/vertical-video-panel.jpg
+(function(){
+  var p=location.pathname.replace(/^\/nl(?=\/)/,'').replace(/\/+$/,'');
+  var V={'/afrikaanse-congolese-dans-gent':1,'/argentijnse-tango-danslessen-gent':1,'/ballet-voor-volwassenen-in-gent':1,'/lindy-hop-danslessen-in-gent':1,'/solo-jazz-danslessen-in-gent':1};
+  if(!V[p]) return;
+  var PROPS=['left','top','right','bottom','width','height'];
+  function hero(){ return document.querySelector('section.page-section'); }
+  function lay(){ var s=hero(), f=s&&s.querySelector('.section-background .sqs-video-background-native'); if(!f) return false;
+    var v=f.querySelector('video'), ar=(v&&v.videoWidth&&v.videoHeight)?v.videoWidth/v.videoHeight:0.5625;
+    var hdr=document.querySelector('header'), sr=s.getBoundingClientRect(), W=window.innerWidth;
+    var hb=hdr?Math.max(0,Math.round(hdr.getBoundingClientRect().bottom-sr.top)):0;
+    var blocks=[].filter.call(s.querySelectorAll('.fluid-engine .fe-block'),function(fb){ return fb.querySelector('h1,p'); });
+    var pl=f.querySelector('.sqs-video-background-native__video-player')||f;
+    blocks.forEach(function(fb){ fb.style.left=''; }); PROPS.forEach(function(k){ f.style.removeProperty(k); }); pl.style.removeProperty('filter');
+    if(W<768||ar>=1) return true;   // phones: the video already fills a tall hero
+    var H=sr.height, ih=Math.max(300,Math.round(H-hb-48)), iw=Math.round(ih*ar), L=Math.round(W*0.04);
+    var cb=f.offsetParent?f.offsetParent.getBoundingClientRect():sr;   // the .section-background box
+    f.style.setProperty('left',Math.round(sr.left+L-cb.left)+'px','important'); f.style.setProperty('top',Math.round(sr.top+hb+24-cb.top)+'px','important');
+    f.style.setProperty('width',iw+'px','important'); f.style.setProperty('height',ih+'px','important');
+    f.style.setProperty('right','auto','important'); f.style.setProperty('bottom','auto','important');
+    pl.style.setProperty('filter','none','important');   // the Squarespace blur (4.5px) only hid the blown-up band; the whole video stays sharp
+    var card=s.querySelector('.sdc-facts-card'), C=(card&&W>1000)?card.getBoundingClientRect().left:W, mid=(L+iw+C)/2;
+    blocks.forEach(function(fb){ var r=fb.getBoundingClientRect(); if(getComputedStyle(fb).position==='static') fb.style.position='relative'; fb.style.left=Math.round(mid-(r.left+r.width/2))+'px'; });
+    return true; }
+  var n=0, iv=setInterval(function(){ if(lay()){ var v=hero().querySelector('.section-background video'); if(v&&!v.__sdcV){ v.__sdcV=1; v.addEventListener('loadedmetadata',function(){ setTimeout(lay,50); }); } } if(++n>25) clearInterval(iv); },200);
+  var t; window.addEventListener('resize',function(){ clearTimeout(t); t=setTimeout(lay,150); });
+  window.addEventListener('load',function(){ setTimeout(lay,300); setTimeout(lay,1500); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(lay,100); });
+  // the Dutch switch rewrites the hero words: re-centre when the text changes
+  var mo, s0=hero(); if(window.MutationObserver&&s0){ new MutationObserver(function(){ clearTimeout(mo); mo=setTimeout(lay,300); }).observe(s0,{characterData:true,childList:true,subtree:true}); }
+})();
