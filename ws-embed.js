@@ -289,7 +289,7 @@
     '/rueda-de-casino-danslessen-gent': {
       wear:  'Comfortable, form-fitting dancewear. Appropriate dance shoes or socks.',
       bring: 'Water bottle.',
-      partner: { required: true, evening: { text: '2nd Friday of the month, 20:00–01:00', url: '/calendar' }, guide: 'Pre-requisite: You must have completed at least 2 seasons of Cuban Salsa classes to join this group. Note: Only current students can join the Rueda de Casino level 2/3 batches.' },
+      partner: { required: true, evening: { text: '2nd Friday of the month, 20:00–01:00', url: '/calendar' }, guide: 'Spring 2027 levels 1 and 2 are only for partners who both took Rueda at Shoonya in autumn 2026.', guideNL: 'Voor niveau 1 en 2 in de lente van 2027 moeten beide partners in het najaar van 2026 Rueda bij Shoonya hebben gevolgd.' },
       also:  [['Bachata','Tuesday · L1/L2/L3'],['Lindy Hop','Wednesday · L1/L2'],['African Congolese Dance','Saturday · Open']]
     },
     '/lindy-hop-danslessen-in-gent': {
@@ -515,7 +515,7 @@
       rows.push(
         '<div class="wsep-pi-row">' +
           '<span class="wsep-pi-icon" aria-hidden="true">💬</span>' +
-          '<span class="wsep-pi-text"><strong>Which level?</strong> — ' + esc(partner.guide) + '</span>' +
+          '<span class="wsep-pi-text"><strong>Which level?</strong> — ' + (partner.guideNL ? '<span data-wg-notranslate><span class="ca-en">'+esc(partner.guide)+'</span><span class="ca-nl">'+esc(partner.guideNL)+'</span></span>' : esc(partner.guide)) + '</span>' +
         '</div>'
       );
     }
@@ -1311,7 +1311,7 @@ const WS_SEO = {
   'Kizomba':               { title: 'Kizomba Classes in Ghent | Shoonya Dance Centre',                 description: 'Kizomba in Ghent with Sonja KikiZomba — Belgium\'s pioneer of Kizomba teaching since 2006. Levels 2, 3 and 4. Authentic Angolan partner dance, Ghent.' },
   'Bachata':               { title: 'Bachata Classes in Ghent | Shoonya Dance Centre',                 description: 'Bachata classes in Ghent with 3× World Champion Alex and Lenka Badriyah. Dominican partner dance — rhythm, connection, and confidence. All levels, Gent.' },
   'Cuban Salsa':           { title: 'Cuban Salsa Classes in Ghent | Shoonya Dance Centre',             description: 'Cuban Salsa (Casino) in Ghent with 3× World Champion Alex and Ioanna. Circular partner dance rooted in son cubano. All levels from beginner to advanced.' },
-  'Rueda de Casino':       { title: 'Rueda de Casino Classes in Ghent | Shoonya Dance Centre',         description: 'Rueda de Casino in Ghent — Cuban Salsa in a circle with partner changes. With 3× World Champion Alex and Ioanna. Pre-req: 2 seasons of Cuban Salsa.' },
+  'Rueda de Casino':       { title: 'Rueda de Casino Classes in Ghent | Shoonya Dance Centre',         description: 'Rueda de Casino in Ghent — Cuban Salsa in a circle with partner changes. With 3× World Champion Alex and Ioanna. For spring 2027 both partners must have taken Rueda at Shoonya in autumn 2026.' },
   'Lindy Hop':             { title: 'Lindy Hop Classes in Ghent | Shoonya Dance Centre',               description: 'Lindy Hop swing dance classes in Ghent with Upside Down — Ghent\'s own swing & jazz organisation. All levels, everybody leads and follows. September 2026.' },
   'Solo Jazz':             { title: 'Solo Jazz Dance Classes in Ghent | Shoonya Dance Centre',         description: 'Solo Jazz in Ghent — Harlem steps, swing vocabulary and improvisation with the Upside Down team. Open level, no experience needed. September 2026, Gent.' },
   'Jazzy Workout':         { title: 'Jazzy Workout Classes in Ghent | Shoonya Dance Centre',           description: 'Jazzy Workout in Ghent — jazz dance and swing movement in a feel-good fitness class. Taught by the Upside Down team. No partner needed, all levels welcome.' },
